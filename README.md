@@ -22,6 +22,7 @@ Nesse contexto, o desafio Google CTF 2019 – Flagrom, da categoria Hardware, ap
 O desafio consiste em analisar o funcionamento do firmware e a implementação do dispositivo de memória, identificando possíveis falhas no mecanismo de proteção. A partir dessa análise, o participante deve desenvolver uma estratégia capaz de contornar as restrições de acesso e recuperar a informação armazenada.
 
 A atividade permite compreender como falhas na implementação de mecanismos de segurança em hardware podem comprometer a confidencialidade dos dados, mesmo quando existem controles específicos para impedir acessos não autorizados.
+
 ---
 
 ## 1. Identificação do desafio e objetivo
@@ -29,10 +30,9 @@ A atividade permite compreender como falhas na implementação de mecanismos de 
 Nome: Google CTF 2019 – Flagrom.
 Competição:Google Capture The Flag (CTF) 2019 – Qualificatórias.
 Categoria: Hardware.
-
 Área de conhecimento: Segurança da informação, segurança de hardware, engenharia reversa e arquitetura de computadores.
 
-Tecnologias envolvidas:
+**Tecnologias envolvidas:**
 - Microcontrolador Intel 8051.
 - Memória SecureEEPROM.
 - Protocolo de comunicação I²C.
@@ -40,14 +40,13 @@ Tecnologias envolvidas:
 - Linguagem de descrição de hardware SystemVerilog.
 - Simulação de hardware e análise de firmware.
 
-Objetivo do desafio:
+**Objetivo do desafio:**
 
 Identificar e explorar uma vulnerabilidade no mecanismo de proteção da memória SecureEEPROM, de modo a contornar o bloqueio aplicado à região que contém a flag e recuperar seu conteúdo.
 
 Para isso, o participante recebe arquivos que permitem analisar o funcionamento do sistema, incluindo o código-fonte do firmware, sua versão compilada, o código de descrição da memória em SystemVerilog e um executável responsável pela simulação do ambiente.
 
 O principal objetivo técnico é demonstrar que a implementação do mecanismo de controle de acesso apresenta uma falha lógica que pode ser explorada por meio da manipulação direta da comunicação I²C.
-
 ---
 
 ## 2. Conceitos Teóricos:
