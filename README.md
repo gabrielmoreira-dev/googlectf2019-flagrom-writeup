@@ -26,8 +26,8 @@ A atividade permite compreender como falhas na implementação de mecanismos de 
 
 ## 1. Identificação do desafio e objetivo
 
-**Nome**: Google CTF 2019 – Flagrom.
-**Competição:** Google Capture The Flag (CTF) 2019 – Qualificatórias.
+Nome: Google CTF 2019 – Flagrom.
+Competição:Google Capture The Flag (CTF) 2019 – Qualificatórias.
 Categoria: Hardware.
 
 Área de conhecimento: Segurança da informação, segurança de hardware, engenharia reversa e arquitetura de computadores.
