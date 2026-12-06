@@ -1,0 +1,27 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Compiled 8051 files
+*.ihx
+*.lk
+*.lst
+*.map
+*.mem
+*.rel
+*.rst
+*.sym
+*.asm
+*.o
+
+# Generated payload
+payload.bin
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
