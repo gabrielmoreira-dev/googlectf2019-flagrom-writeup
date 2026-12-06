@@ -27,10 +27,10 @@ A atividade permite compreender como falhas na implementação de mecanismos de 
 
 ## 1. Identificação do desafio e objetivo
 
-Nome: Google CTF 2019 – Flagrom.
-Competição:Google Capture The Flag (CTF) 2019 – Qualificatórias.
-Categoria: Hardware.
-Área de conhecimento: Segurança da informação, segurança de hardware, engenharia reversa e arquitetura de computadores.
+- **Nome:** Google CTF 2019 – Flagrom.
+- **Competição:** Google Capture The Flag (CTF) 2019 – Qualificatórias.
+- **Categoria:** Hardware.
+- **Área de conhecimento:** Segurança da informação, segurança de hardware, engenharia reversa e arquitetura de computadores.
 
 **Tecnologias envolvidas:**
 - Microcontrolador Intel 8051.
@@ -42,7 +42,7 @@ Categoria: Hardware.
 
 **Objetivo do desafio:**
 
-Identificar e explorar uma vulnerabilidade no mecanismo de proteção da memória SecureEEPROM, de modo a contornar o bloqueio aplicado à região que contém a flag e recuperar seu conteúdo.
+Identificar e explorar uma vulnerabilidade no mecanismo de proteção da memória SecureEEPROM para contornar o bloqueio aplicado à região que contém a flag e recuperar seu conteúdo.
 
 Para isso, o participante recebe arquivos que permitem analisar o funcionamento do sistema, incluindo o código-fonte do firmware, sua versão compilada, o código de descrição da memória em SystemVerilog e um executável responsável pela simulação do ambiente.
 
@@ -58,11 +58,11 @@ Para compreender e resolver o desafio Flagrom, é necessário conhecer alguns co
 
 O Intel 8051 é uma arquitetura clássica de microcontrolador utilizada em sistemas embarcados. Um microcontrolador integra componentes necessários à execução de programas, como unidade de processamento, memória e interfaces de entrada e saída.
 
-No desafio, o 8051 é responsável por executar o firmware e o código fornecido pelo participante, além de realizar a comunicação com a memória **SecureEEPROM**.
+No desafio, ele executa o firmware e o código fornecido pelo participante, além de intermediar a comunicação com a memória **SecureEEPROM**.
 
 **2.2. Memória EEPROM:**
 
-**EEPROM** significa **Electrically Erasable Programmable Read-Only Memory**. É um tipo de memória não volátil que permite armazenar informações mesmo quando o equipamento está desligado.
+**EEPROM** (**Electrically Erasable Programmable Read-Only Memory**), é um tipo de memória não volátil que permite armazenar informações mesmo quando o equipamento está desligado.
 
 No desafio, a memória possui capacidade de 256 bytes, organizados em quatro bancos de 64 bytes cada. A flag é armazenada no segundo banco, a partir do endereço 64.
 
@@ -83,6 +83,7 @@ O **I²C (Inter-Integrated Circuit)** é um protocolo de comunicação serial ut
 A comunicação utiliza duas linhas principais:
 - **SCL (Serial Clock)**: responsável pelo sinal de sincronização.
 - **SDA (Serial Data**): responsável pela transmissão e recepção dos dados.
+
 No Flagrom, o protocolo I²C é utilizado para estabelecer a comunicação entre o microcontrolador 8051 e a memória SecureEEPROM.
 
 O conhecimento desse protocolo é essencial porque a exploração depende da manipulação direta dos sinais de comunicação, permitindo executar operações que não são realizadas adequadamente pelo controlador convencional.
@@ -101,7 +102,7 @@ Essa possibilidade é importante porque permite contornar algumas limitações d
 
 **SystemVerilog** é uma linguagem utilizada para descrever, simular e verificar circuitos digitais.
 
-No desafio, o arquivo seeprom.sv apresenta a implementação da **SecureEEPROM** por meio de uma máquina de estados finitos (Finite State Machine – FSM).
+No desafio, o arquivo `seeprom.sv` apresenta a implementação da **SecureEEPROM** por meio de uma máquina de estados finitos (Finite State Machine – FSM).
 
 Essa máquina controla as etapas da comunicação, como:
 - **I2C_IDLE**: estado de espera.
@@ -118,9 +119,7 @@ Engenharia reversa é o processo de analisar um sistema, programa ou dispositivo
 
 No Flagrom, essa análise envolve examinar o firmware em C, a descrição de hardware em SystemVerilog e o funcionamento do simulador.
 
-A exploração da vulnerabilidade ocorre porque a verificação de segurança durante a leitura compara o estado de proteção do endereço atual com o do próximo endereço, em vez de verificar adequadamente se o acesso à região atual está autorizado.
-
-Dessa forma, ao manipular a sequência de comunicação e o estado interno da memória, é possível contornar a restrição de leitura.
+A exploração da vulnerabilidade ocorre porque a verificação de segurança na leitura compara o estado do endereço atual com o do próximo (`i2c_address_secure` == `i2c_next_address_secure`), em vez de verificar adequadamente se o acesso à região atual está autorizado. Dessa forma, é possível contornar a restrição ao manipular a sequência e o estado interno.
 
 **2.8. Conceito de vulnerabilidade lógica:**
 
@@ -150,7 +149,7 @@ Portanto, o desafio é relevante para o estudo de segurança de hardware, pois e
 
 ## 4. Ambiente de reprodução
 
-Recebemos **firmware.c**, um programa executado em um emulador Intel 8051, e **seeprom.sv**, um código-fonte **SystemVerilog** responsável por gerenciar a chamada **SecureEEPROM**. Após a execução do firmware, o emulador passa a executar o código de usuário fornecido pelo atacante.
+O ambiente fornece **firmware.c**, um programa executado em um emulador Intel 8051, e **seeprom.sv**, um código-fonte **SystemVerilog** responsável por gerenciar a chamada **SecureEEPROM**. Após a execução do firmware, o emulador passa a executar o código de usuário fornecido pelo atacante.
 
 Em condições normais, o firmware/código do usuário estabelecia comunicação com a **EEPROM** por meio do protocolo **I2C**. 
 
@@ -169,10 +168,7 @@ Essa vulnerabilidade não representa um problema significativo quando utilizamos
 
 Entretanto, como temos acesso direto às portas GPIO, podemos explorar essa falha seguindo as etapas apresentadas a seguir (utilizando enum i2c_state, sem o ACK):
 
-1. I2C_START-> I2C_LOAD_CONTROL (SEEPROM_I2C_ADDR_MEMORY | 0)-> I2C_LOAD_ADDRESS (63)conjuntosi2c_address_valid <= 1
-2. I2C_START-> I2C_LOAD_CONTROL (SEEPROM_I2C_ADDR_SECURE | 0b0001)define o banco 0 como seguro
-3. I2C_START-> I2C_LOAD_CONTROL (SEEPROM_I2C_ADDR_MEMORY | 1)-> I2C_READonde a leitura é bem-sucedida desde i2c_address_valid == 1, e prossegue para leitura contínua desdei2c_address_secure == i2c_next_address_secure
-4. Sinalizador de recebimento e impressão, byte a byte
+<img width="480" height="914" alt="image" src="https://github.com/user-attachments/assets/f4a11d67-7933-49c2-8aa1-555ecb92ce7b" />
 
 
 ---
@@ -191,16 +187,16 @@ As principais contribuições do grupo foram:
 
 ## 7. Materiais públicos e referências
 
-https://github.com/google/google-ctf/tree/main/2019/quals/hardware-flagrom
-https://sasdf.github.io/ctf/writeup/2019/google/hardware/flagrom/
-https://github.com/leesh3288/CTF/blob/master/2019/GoogleCTF_Quals/flagrom/flagrom_writeup.md
-https://github.com/DaniloNC/google-ctf-2019/tree/master/flagrom
+- https://github.com/google/google-ctf/tree/main/2019/quals/hardware-flagrom
+- https://sasdf.github.io/ctf/writeup/2019/google/hardware/flagrom/
+- https://github.com/leesh3288/CTF/blob/master/2019/GoogleCTF_Quals/flagrom/flagrom_writeup.md
+- https://github.com/DaniloNC/google-ctf-2019/tree/master/flagrom
 
 ---
 
 ## 8. Apresentação em slides
 
-xxx
+🔗 https://canva.link/xvk9tx0a7gb9r39
 
 ## 9. Apresentação da parte prática
 
