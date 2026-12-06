@@ -12,4 +12,65 @@ Write-up e reprodução do desafio **Flagrom**, categoria Hardware do Google CTF
 - Stephanie Maria Braga
 - Thayná Marostica Machado da Silva
 ---
-xxxxx
+
+## Introdução
+
+xxxx
+
+---
+
+## 1. Identificação do desafio e objetivo
+
+xxxx
+
+---
+
+## 2. Conceitos Teóricos:
+
+xxxx
+
+---
+
+## 3. Tema e justificativa acadêmica
+
+xxx
+
+---
+
+## 4. Ambiente de reprodução
+
+xxx
+
+---
+
+## 5. Estrutura do repositório
+
+xxx
+
+---
+
+## 6. Contribuições próprias do grupo
+
+As principais contribuições do grupo foram:
+
+---
+
+## 7. Materiais públicos e referências
+xxxx
+
+---
+
+## 8. Apresentação em slides
+
+xxx
+
+---
+## 9. Apresentação da parte prática
+
+xxx
+
+---
+
+
+
+
