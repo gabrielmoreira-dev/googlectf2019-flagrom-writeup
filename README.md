@@ -15,7 +15,13 @@ Write-up e reprodução do desafio **Flagrom**, categoria Hardware do Google CTF
 
 ## Introdução
 
-xxxx
+O avanço da tecnologia e a crescente utilização de dispositivos eletrônicos conectados tornam a segurança de hardware um aspecto fundamental da segurança da informação. Microcontroladores, memórias e interfaces de comunicação são componentes presentes em diversos sistemas computacionais e podem armazenar informações confidenciais que precisam ser protegidas contra acessos não autorizados.
+
+Nesse contexto, o desafio Google CTF 2019 – Flagrom, da categoria Hardware, apresenta uma situação prática de exploração de vulnerabilidade em um dispositivo de memória **EEPROM** protegido. O cenário utiliza um microcontrolador Intel 8051 conectado a uma memória denominada **SecureEEPROM**, responsável por armazenar uma informação secreta (flag).
+
+O desafio consiste em analisar o funcionamento do firmware e a implementação do dispositivo de memória, identificando possíveis falhas no mecanismo de proteção. A partir dessa análise, o participante deve desenvolver uma estratégia capaz de contornar as restrições de acesso e recuperar a informação armazenada.
+
+A atividade permite compreender como falhas na implementação de mecanismos de segurança em hardware podem comprometer a confidencialidade dos dados, mesmo quando existem controles específicos para impedir acessos não autorizados.
 
 ---
 
@@ -56,7 +62,11 @@ As principais contribuições do grupo foram:
 ---
 
 ## 7. Materiais públicos e referências
-xxxx
+
+https://github.com/google/google-ctf/tree/main/2019/quals/hardware-flagrom
+https://sasdf.github.io/ctf/writeup/2019/google/hardware/flagrom/
+https://github.com/leesh3288/CTF/blob/master/2019/GoogleCTF_Quals/flagrom/flagrom_writeup.md
+https://github.com/DaniloNC/google-ctf-2019/tree/master/flagrom
 
 ---
 
@@ -64,12 +74,10 @@ xxxx
 
 xxx
 
----
 ## 9. Apresentação da parte prática
 
 xxx
 
----
 
 
 
