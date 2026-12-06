@@ -168,7 +168,7 @@ Essa vulnerabilidade não representa um problema significativo quando utilizamos
 
 Entretanto, como temos acesso direto às portas GPIO, podemos explorar essa falha seguindo as etapas apresentadas a seguir (utilizando enum i2c_state, sem o ACK):
 
-<img width="480" height="914" alt="image" src="https://github.com/user-attachments/assets/f4a11d67-7933-49c2-8aa1-555ecb92ce7b" />
+<img width="350" height="530" alt="image" src="https://github.com/user-attachments/assets/f4a11d67-7933-49c2-8aa1-555ecb92ce7b" />
 
 
 ---
