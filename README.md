@@ -175,7 +175,17 @@ Entretanto, como temos acesso direto às portas GPIO, podemos explorar essa falh
 
 ## 5. Estrutura do repositório
 
-xxx
+```
+flagrom-writeup/
+├── challenge/                # arquivos originais do desafio
+│   ├── firmware.8051         # binario compilado do firmware para o Intel 8051
+│   ├── firmware.c            # codigo-fonte do firmware original e configuracao de protecao
+│   ├── flagrom               # executavel do simulador de hardware e ambiente do desafio
+│   └── seeprom.sv            # descricao em SystemVerilog da memoria SecureEEPROM (FSM)
+├── solver/                   # solução desenvolvida pelo grupo
+├── .gitignore                # arquivos e artefatos temporarios ignorados pelo Git
+└── README.md                 # documentação técnica, análise da vulnerabilidade e write-up
+```
 
 ---
 
