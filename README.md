@@ -183,6 +183,9 @@ flagrom-writeup/
 │   ├── flagrom               # executavel do simulador de hardware e ambiente do desafio
 │   └── seeprom.sv            # descricao em SystemVerilog da memoria SecureEEPROM (FSM)
 ├── solver/                   # solução desenvolvida pelo grupo
+│   ├── payload.c             # codigo 8051 (bit-banging de I2C) que explora a falha
+│   ├── exploit.py            # compila o payload, resolve a prova de trabalho e fala com o harness
+│   └── .gitignore            # ignora binarios e intermediarios gerados no build
 ├── .gitignore                # arquivos e artefatos temporarios ignorados pelo Git
 └── README.md                 # documentação técnica, análise da vulnerabilidade e write-up
 ```
@@ -192,6 +195,10 @@ flagrom-writeup/
 ## 6. Contribuições próprias do grupo
 
 As principais contribuições do grupo foram:
+- **Exploração autoral (`solver/payload.c`):** implementação própria, em C para o 8051, das primitivas de comunicação I²C por *bit-banging* (START/STOP, envio e leitura de bytes com ACK/NACK), escritas do zero, sem bibliotecas prontas. O payload encadeia a sequência que explora a falha de revalidação de segurança da SecureEEPROM e já isola a flag na saída: lê em silêncio tudo que antecede o banco protegido e imprime apenas a partir do endereço 64, parando no fim da string.
+- **Driver de execução próprio (`solver/exploit.py`):** script que compila o payload (`sdcc` + `makebin`), resolve automaticamente a prova de trabalho (MD5) exigida pelo harness e envia o payload — funcionando tanto contra o binário local quanto contra um serviço remoto.
+- **Reprodução em ambiente atual:** adaptação do build do desafio (de 2019) para ferramentas atuais no WSL/Ubuntu, com os ajustes de compatibilidade documentados (Verilator e SDCC) e a extração da flag confirmada de ponta a ponta.
+- **Documentação e análise:** este write-up, com a fundamentação teórica, a análise da vulnerabilidade lógica e o passo a passo reproduzível.
 
 ---
 
@@ -210,7 +217,76 @@ As principais contribuições do grupo foram:
 
 ## 9. Apresentação da parte prática
 
-xxx
+Esta seção descreve como reproduzir a solução de ponta a ponta. O ambiente usado foi o Ubuntu 26.04, mas uma máquina Windows com WSL também funciona.
+
+### 9.1. Dependências
+
+```
+sudo apt update
+sudo apt install -y build-essential verilator sdcc libssl-dev python3
+```
+
+### 9.2. Build do harness
+
+O executável `challenge/flagrom` do handout depende de uma versão antiga da OpenSSL (`libssl.so.1.1`), ausente em distribuições atuais. Por isso, recompilamos o `flagrom` a partir do código-fonte oficial, com pequenos ajustes de compatibilidade (apenas de ferramenta — a lógica do desafio não muda):
+
+1. Obter o código-fonte oficial:
+```
+git clone --depth 1 --filter=blob:none --sparse https://github.com/google/google-ctf.git
+cd google-ctf
+git sparse-checkout set 2019/quals/hardware-flagrom
+cd 2019/quals/hardware-flagrom/src
+```
+
+2. Em `seeprom.sv` (Verilator atual):
+   - trocar `wire i2c_start;` / `wire i2c_stop;` por `logic i2c_start;` / `logic i2c_stop;`
+   - envolver o bloco `always_comb` que define `i2c_scl_state` com `/* verilator lint_off MULTIDRIVEN */` ... `/* verilator lint_on MULTIDRIVEN */`
+
+3. No `Makefile` (nomes de objetos do Verilator atual):
+   - na regra de `libseeprom.a`, usar `obj_dir/Vseeprom__ALL.o` e incluir `verilated_threads.o`
+   - adicionar a regra:
+```
+verilated_threads.o: $(VERILATOR)/include/verilated_threads.cpp
+	$(CXX) -c $(CPPFLAGS) -o $@ $?
+```
+
+4. Compilar e usar o firmware pré-compilado:
+```
+make                        # compila o flagrom (a recompilação do firmware.c falha no SDCC atual — esperado)
+cp ../attachments/firmware.8051 .
+```
+
+### 9.3. Execução da solução
+
+Copie o `flagrom` recém-compilado e o `firmware.8051` para junto do `solver/`, crie uma flag de teste e rode o exploit:
+
+```
+cp /caminho/para/flagrom solver/
+cp /caminho/para/firmware.8051 solver/
+cd solver
+echo 'CTF{flag_de_teste}' > flag.txt
+python3 exploit.py
+```
+
+### 9.4. Saída esperada
+
+```
+[recv] What's a printable string less than 64 bytes that starts with flagrom- whose md5 starts with ...?
+[pow ] flagrom-...
+[recv] What's the length of your payload?
+Executing firmware...
+[FW] Writing flag to SecureEEPROM...............DONE
+[FW] Securing SecureEEPROM flag banks...........DONE
+[FW] Removing flag from 8051 memory.............DONE
+[FW] Writing welcome message to SecureEEPROM....DONE
+Executing usercode...
+[FLAG] CTF{flag_de_teste}
+[payload] fim.
+
+Clean exit.
+```
+
+A linha `[FLAG]` confirma a extração do conteúdo do banco protegido, mesmo após o firmware tê-lo marcado como seguro.
 
 
 
