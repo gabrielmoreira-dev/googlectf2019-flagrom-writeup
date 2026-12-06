@@ -12,3 +12,4 @@ Write-up e reprodução do desafio **Flagrom**, categoria Hardware do Google CTF
 - Stephanie Maria Braga
 - Thayná Marostica Machado da Silva
 ---
+xxxxx
