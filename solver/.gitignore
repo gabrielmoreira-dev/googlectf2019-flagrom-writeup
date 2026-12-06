@@ -1,0 +1,15 @@
+# Binários e intermediários gerados no build/teste
+flagrom
+firmware.8051
+flag.txt
+payload.8051
+payload.ihx
+payload.asm
+payload.lst
+payload.map
+payload.mem
+payload.rel
+payload.rst
+payload.sym
+payload.lk
+payload.hex
