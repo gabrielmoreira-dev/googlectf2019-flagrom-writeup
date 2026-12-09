@@ -410,36 +410,18 @@ As principais contribuições do grupo foram:
 
 ---
 
-## 7. Materiais públicos e referências
-
-- **Google CTF 2019 (repositório oficial `hardware-flagrom`)** https://github.com/google/google-ctf/tree/main/2019/quals/hardware-flagrom
-- **SASDF (*Google CTF 2019 Quals, Flagrom Write-up*)** https://sasdf.github.io/ctf/writeup/2019/google/hardware/flagrom/
-- **leesh3288 (*GoogleCTF 2019 Quals, Flagrom Write-up*)** https://github.com/leesh3288/CTF/blob/master/2019/GoogleCTF_Quals/flagrom/flagrom_writeup.md
-- **DaniloNC (*Google CTF 2019, Flagrom*)** https://github.com/DaniloNC/google-ctf-2019/tree/master/flagrom
-- **NXP Semiconductors (*UM10204, I²C-bus specification and user manual*)** (barramento *open-drain*, resistores de *pull-up*, condições `START`, *Repeated START*, `STOP`, `ACK`/`NACK` e requisitos de temporização `SCL`/`SDA`) https://www.nxp.com/docs/en/user-guide/UM10204.pdf
-- **SDCC (*Small Device C Compiler*)** (compilação cruzada de C para arquitetura 8051 via `sdcc` e `makebin`) https://sdcc.sourceforge.net/
-- **Verilator** (simulador SystemVerilog para C++ usado na compilação de `seeprom.sv` e do harness `flagrom`) https://verilator.org/guide/latest/
-
----
-
-## 8. Apresentação em slides
-
-🔗 https://canva.link/xvk9tx0a7gb9r39
-
----
-
-## 9. Apresentação da parte prática
+## 7. Ambiente, dependências e execução
 
 Esta seção descreve como reproduzir a solução de ponta a ponta. O ambiente usado foi o Ubuntu 26.04, mas uma máquina Windows com WSL também funciona.
 
-### 9.1. Dependências
+### 7.1. Dependências
 
 ```bash
 sudo apt update
 sudo apt install -y build-essential verilator sdcc libssl-dev python3
 ```
 
-### 9.2. Build do harness
+### 7.2. Build do harness
 
 O executável `challenge/flagrom` do handout depende de uma versão antiga da OpenSSL (`libssl.so.1.1`), ausente em distribuições atuais. Por isso, recompilamos o `flagrom` a partir do código-fonte oficial, com pequenos ajustes de compatibilidade (apenas de ferramenta — a lógica do desafio não muda):
 
@@ -470,7 +452,7 @@ make                        # compila o flagrom (a recompilação do firmware.c 
 cp ../attachments/firmware.8051 .
 ```
 
-### 9.3. Execução da solução
+### 7.3. Execução da solução
 
 Copie o `flagrom` recém-compilado e o `firmware.8051` para junto do `solver/`, crie uma flag de teste e rode o exploit:
 
@@ -482,7 +464,7 @@ echo 'CTF{flag_de_teste}' > flag.txt
 python3 exploit.py
 ```
 
-### 9.4. Saída esperada
+### 7.4. Saída esperada
 
 ```text
 [recv] What's a printable string less than 64 bytes that starts with flagrom- whose md5 starts with ...?
@@ -502,6 +484,26 @@ Clean exit.
 
 A linha `[FLAG]` confirma a extração do conteúdo do banco protegido, mesmo após o firmware tê-lo marcado como seguro.
 
+
+---
+
+## 8. Materiais públicos e referências
+
+- **Google CTF 2019 (repositório oficial `hardware-flagrom`)** https://github.com/google/google-ctf/tree/main/2019/quals/hardware-flagrom
+- **SASDF (*Google CTF 2019 Quals, Flagrom Write-up*)** https://sasdf.github.io/ctf/writeup/2019/google/hardware/flagrom/
+- **leesh3288 (*GoogleCTF 2019 Quals, Flagrom Write-up*)** https://github.com/leesh3288/CTF/blob/master/2019/GoogleCTF_Quals/flagrom/flagrom_writeup.md
+- **DaniloNC (*Google CTF 2019, Flagrom*)** https://github.com/DaniloNC/google-ctf-2019/tree/master/flagrom
+- **NXP Semiconductors (*UM10204, I²C-bus specification and user manual*)** (barramento *open-drain*, resistores de *pull-up*, condições `START`, *Repeated START*, `STOP`, `ACK`/`NACK` e requisitos de temporização `SCL`/`SDA`) https://www.nxp.com/docs/en/user-guide/UM10204.pdf
+- **SDCC (*Small Device C Compiler*)** (compilação cruzada de C para arquitetura 8051 via `sdcc` e `makebin`) https://sdcc.sourceforge.net/
+- **Verilator** (simulador SystemVerilog para C++ usado na compilação de `seeprom.sv` e do harness `flagrom`) https://verilator.org/guide/latest/
+
+---
+
+## 9. Apresentação em slides
+
+🔗 https://canva.link/xvk9tx0a7gb9r39
+
+---
 
 
 
