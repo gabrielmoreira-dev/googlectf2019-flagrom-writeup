@@ -1,0 +1,6 @@
+# Artefatos de simulacao
+*.vcd
+sim_seeprom
+
+# Arquivos temporarios
+*.log
